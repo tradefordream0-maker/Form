@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecca Project Form - Work From Home &amp; Umrah Outreach Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for warm editorial headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E9',
+                            200: '#EFE5D5',
+                        },
+                        terracotta: {
+                            500: '#B85D3B',
+                            600: '#9E4B2D',
+                            700: '#823B22',
+                        },
+                        sage: {
+                            500: '#4F7A70',
+                            600: '#3E635A',
+                            700: '#2E4C45',
+                        },
+                        gold: {
+                            400: '#D9A75A',
+                            500: '#C69244',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-terracotta-500 selection:text-white">
+
+    <!-- Top Decorative Accent Bar -->
+    <div class="h-2 bg-gradient-to-r from-terracotta-600 via-gold-400 to-sage-600 w-full"></div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-2xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- Header Section -->
+        <header class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-gold-400/40 text-terracotta-700 text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 shadow-sm">
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+                <span>Work From Home &amp; Umrah Outreach Portal</span>
+            </div>
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-terracotta-600 leading-tight mb-3">
+                Mecca Project Form
+            </h1>
+            <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+                Ready to build your own future and become independent? Register below to get started together.
+            </p>
+        </header>
+
+        <!-- Mandatory Requirements Notice Banner -->
+        <div class="bg-amber-50/90 border-l-4 border-terracotta-600 rounded-2xl p-4 sm:p-5 mb-8 shadow-sm">
+            <div class="flex items-start gap-3.5">
+                <div class="bg-terracotta-600/10 p-2 rounded-xl shrink-0 mt-0.5">
+                    <i data-lucide="shield-alert" class="w-6 h-6 text-terracotta-600"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm sm:text-base font-bold text-terracotta-700 mb-1">
+                        Important Mandatory Requirements
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        To ensure smooth onboarding, verification, and direct payouts, every applicant <strong>must</strong> have:
+                    </p>
+                    <ul class="mt-2 space-y-1 text-xs sm:text-sm text-stone-700 font-medium">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <span>An <strong>Active Bank Account</strong> in your name</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <span>Your <strong>Registered Mobile Number &amp; Bank Account linked with your Aadhaar Card</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Card -->
+        <div id="formContainer" class="bg-cream-50 rounded-3xl shadow-xl shadow-stone-300/40 border border-cream-200 p-6 sm:p-8 md:p-10 transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-cream-200 pb-4 mb-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-stone-800">Applicant Registration</h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">All fields marked with <span class="text-terracotta-600 font-bold">*</span> are compulsory</p>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-sage-500/10 flex items-center justify-center text-sage-600">
+                    <i data-lucide="user-check" class="w-6 h-6"></i>
+                </div>
+            </div>
+
+            <!-- Global Validation Alert Box (Hidden by default) -->
+            <div id="formAlert" class="hidden mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
+                <i data-lucide="alert-circle" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+                <div>
+                    <p class="font-semibold">Please complete all mandatory fields correctly:</p>
+                    <ul id="formAlertList" class="list-disc list-inside mt-1 text-xs space-y-0.5 text-red-700"></ul>
+                </div>
+            </div>
+
+            <form id="registrationForm" novalidate class="space-y-6">
+
+                <!-- 1. Full Name -->
+                <div>
+                    <label for="fullName" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                        Full Name (As per Bank &amp; Aadhaar) <span class="text-terracotta-600">*</span>
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <input type="text" id="fullName" name="fullName" required
+                            placeholder="Enter your full name"
+                            class="w-full pl-11 pr-4 py-3 bg-white border border-stone-300 rounded-2xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                    </div>
+                    <p id="fullNameError" class="hidden mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i> Please enter your full name (minimum 3 characters).
+                    </p>
+                </div>
+
+                <!-- 2. Age & City Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Age -->
+                    <div>
+                        <label for="age" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                            Age (Years) <span class="text-terracotta-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                                <i data-lucide="calendar" class="w-5 h-5"></i>
+                            </div>
+                            <input type="number" id="age" name="age" min="18" max="80" required
+                                placeholder="e.g., 28"
+                                class="w-full pl-11 pr-4 py-3 bg-white border border-stone-300 rounded-2xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                        </div>
+                        <p id="ageError" class="hidden mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i> Age must be between 18 and 80 years.
+                        </p>
+                    </div>
+
+                    <!-- City -->
+                    <div>
+                        <label for="city" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                            City / Town <span class="text-terracotta-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <input type="text" id="city" name="city" required
+                                placeholder="e.g., Mumbai, Hyderabad, Delhi"
+                                class="w-full pl-11 pr-4 py-3 bg-white border border-stone-300 rounded-2xl text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                        </div>
+                        <p id="cityError" class="hidden mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i> Please enter your city or town name.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Registered Mobile Number -->
+                <div>
+                    <label for="mobileNumber" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                        Registered Mobile Number (WhatsApp &amp; Aadhaar Linked) <span class="text-terracotta-600">*</span>
+                    </label>
+                    <div class="flex rounded-2xl shadow-sm">
+                        <span class="inline-flex items-center px-4 rounded-l-2xl border border-r-0 border-stone-300 bg-cream-200/70 text-stone-700 font-semibold text-sm select-none">
+                            +91
+                        </span>
+                        <div class="relative flex-grow">
+                            <input type="tel" id="mobileNumber" name="mobileNumber" maxlength="10" inputmode="numeric" required
+                                placeholder="9876543210"
+                                class="w-full px-4 py-3 bg-white border border-stone-300 rounded-r-2xl text-stone-800 placeholder-stone-400 tracking-wider font-medium focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                            <div id="mobileValidIcon" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-sage-600">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-1 text-xs text-stone-500">Must be an active 10-digit Indian mobile number linked with your Aadhaar &amp; Bank.</p>
+                    <p id="mobileError" class="hidden mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i> Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.
+                    </p>
+                </div>
+
+                <!-- 4. Active Bank Account Verification Section -->
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-stone-800 font-bold text-sm sm:text-base">
+                            <i data-lucide="landmark" class="w-5 h-5 text-terracotta-600"></i>
+                            <span>Active Bank Account Verification</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-terracotta-600/10 text-terracotta-700">
+                            Mandatory
+                        </span>
+                    </div>
+
+                    <!-- Bank Account Mandatory Confirmation Checkbox -->
+                    <label for="bankActiveCheck" class="flex items-start gap-3 p-3.5 rounded-xl bg-cream-100/70 border border-cream-200 cursor-pointer hover:bg-cream-200/50 transition-colors">
+                        <input type="checkbox" id="bankActiveCheck" name="bankActiveCheck" required
+                            class="mt-1 w-5 h-5 rounded border-stone-300 text-sage-600 focus:ring-sage-500 cursor-pointer shrink-0">
+                        <span class="text-sm text-stone-800 font-medium leading-snug">
+                            Yes, I have an <strong>active personal bank account</strong> ready for receiving work payouts. <span class="text-terracotta-600 font-bold">*</span>
+                        </span>
+                    </label>
+                    <p id="bankCheckError" class="hidden text-xs font-medium text-red-600 flex items-center gap-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i> You must confirm that you have an active bank account.
+                    </p>
+
+                    <!-- Optional Bank Name -->
+                    <div>
+                        <label for="bankName" class="block text-xs font-semibold text-stone-600 mb-1">
+                            Bank Name (Optional)
+                        </label>
+                        <input type="text" id="bankName" name="bankName"
+                            placeholder="e.g., State Bank of India, HDFC Bank, Bank of Baroda"
+                            class="w-full px-3.5 py-2.5 bg-cream-50 border border-stone-300 rounded-xl text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                    </div>
+                </div>
+
+                <!-- 5. Aadhaar Card Link Status & Number Section -->
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-stone-800 font-bold text-sm sm:text-base">
+                            <i data-lucide="id-card" class="w-5 h-5 text-sage-600"></i>
+                            <span>Aadhaar Card &amp; Linkage Verification</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-terracotta-600/10 text-terracotta-700">
+                            Must Important
+                        </span>
+                    </div>
+
+                    <!-- 12-Digit Aadhaar Input -->
+                    <div>
+                        <label for="aadhaarNumber" class="block text-sm font-semibold text-stone-700 mb-1.5">
+                            12-Digit Aadhaar Card Number <span class="text-terracotta-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                                <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                            </div>
+                            <input type="text" id="aadhaarNumber" name="aadhaarNumber" maxlength="14" inputmode="numeric" required
+                                placeholder="XXXX-XXXX-XXXX"
+                                class="w-full pl-11 pr-10 py-3 bg-cream-50 border border-stone-300 rounded-2xl text-stone-800 placeholder-stone-400 tracking-widest font-semibold focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-sage-500 transition-all">
+                            <div id="aadhaarValidIcon" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-sage-600">
+                                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <p id="aadhaarError" class="hidden mt-1.5 text-xs font-medium text-red-600 flex items-center gap-1">
+                            <i data-lucide="info" class="w-3.5 h-3.5"></i> Please enter a valid 12-digit Aadhaar number (cannot start with 0 or 1).
+                        </p>
+                    </div>
+
+                    <!-- Mandatory Aadhaar Link Confirmation Checkbox -->
+                    <label for="aadhaarLinkedCheck" class="flex items-start gap-3 p-3.5 rounded-xl bg-sage-500/10 border border-sage-500/20 cursor-pointer hover:bg-sage-500/15 transition-colors">
+                        <input type="checkbox" id="aadhaarLinkedCheck" name="aadhaarLinkedCheck" required
+                            class="mt-1 w-5 h-5 rounded border-stone-300 text-sage-600 focus:ring-sage-500 cursor-pointer shrink-0">
+                        <span class="text-sm text-stone-800 font-medium leading-snug">
+                            I confirm that my <strong>registered mobile number and active bank account are linked with my Aadhaar card</strong>. <span class="text-terracotta-600 font-bold">*</span>
+                        </span>
+                    </label>
+                    <p id="aadhaarCheckError" class="hidden text-xs font-medium text-red-600 flex items-center gap-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i> Aadhaar linkage confirmation is compulsory to proceed.
+                    </p>
+                </div>
+
+                <!-- Privacy & Security Assurance -->
+                <div class="flex items-center justify-center gap-2 text-xs text-stone-500 pt-1">
+                    <i data-lucide="lock" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                    <span>Your personal details are kept strictly confidential and used only for work registration.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-terracotta-600 to-terracotta-500 hover:from-terracotta-700 hover:to-terracotta-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-terracotta-600/25 hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                    <span>Complete Registration &amp; Connect</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Confirmation Card (Hidden until successful submission) -->
+        <div id="confirmationContainer" class="hidden bg-cream-50 rounded-3xl shadow-xl shadow-stone-300/40 border border-sage-500/30 p-6 sm:p-8 md:p-10 text-center transition-all duration-300">
+            <div class="w-16 h-16 rounded-full bg-sage-500/15 text-sage-600 flex items-center justify-center mx-auto mb-5">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sage-500/10 text-sage-700 text-xs font-bold uppercase tracking-wider mb-2">
+                Registration Verified
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-800 mb-2">
+                Assalamu Alaikum, <span id="confNameDisplay" class="text-terracotta-600">Sister</span>!
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base max-w-md mx-auto mb-6">
+                Your application has been prepared successfully. You don’t have to do it alone—let’s connect on WhatsApp now to start your journey!
+            </p>
+
+            <!-- Application Summary Box -->
+            <div class="bg-white rounded-2xl border border-cream-200 p-5 text-left mb-7 shadow-sm">
+                <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-3">
+                    <span class="text-xs font-semibold text-stone-400 uppercase tracking-wider">Application Reference ID</span>
+                    <span id="refIdDisplay" class="text-sm font-extrabold text-terracotta-600 bg-terracotta-500/10 px-3 py-1 rounded-lg">MME-000000</span>
+                </div>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                    <div>
+                        <dt class="text-xs text-stone-400">Full Name</dt>
+                        <dd id="summaryName" class="font-semibold text-stone-800">-</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-400">Age &amp; City</dt>
+                        <dd id="summaryAgeCity" class="font-semibold text-stone-800">-</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-400">Registered Mobile</dt>
+                        <dd id="summaryMobile" class="font-semibold text-stone-800">-</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-stone-400">Aadhaar Number</dt>
+                        <dd id="summaryAadhaar" class="font-semibold text-stone-800">-</dd>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-stone-100 flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i> Active Bank Account Verified
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i> Mobile &amp; Bank Linked with Aadhaar
+                        </span>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+                    class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-base sm:text-lg shadow-lg shadow-[#25D366]/30 hover:shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+                    <!-- WhatsApp SVG Icon -->
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>Send Details &amp; Connect on WhatsApp</span>
+                </a>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="button" id="copyDetailsBtn"
+                        class="flex-1 py-3 px-4 rounded-xl bg-cream-200/80 hover:bg-cream-200 text-stone-700 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span id="copyBtnText">Copy Registration Summary</span>
+                    </button>
+                    <button type="button" id="editFormBtn"
+                        class="flex-1 py-3 px-4 rounded-xl border border-stone-300 hover:bg-white text-stone-600 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i>
+                        <span>Edit Details</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs sm:text-sm text-stone-500 border-t border-cream-200/80 bg-cream-50/50">
+        <p class="font-medium text-stone-600">Mecca Project Form • Work From Home &amp; Umrah Outreach Portal</p>
+        <p class="mt-1 text-xs text-stone-400">Supporting sisters to learn, grow, and become financially independent.</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // DOM Elements
+            const form = document.getElementById('registrationForm');
+            const formContainer = document.getElementById('formContainer');
+            const confirmationContainer = document.getElementById('confirmationContainer');
+            const formAlert = document.getElementById('formAlert');
+            const formAlertList = document.getElementById('formAlertList');
+
+            // Inputs
+            const fullNameInput = document.getElementById('fullName');
+            const ageInput = document.getElementById('age');
+            const cityInput = document.getElementById('city');
+            const mobileInput = document.getElementById('mobileNumber');
+            const bankActiveCheck = document.getElementById('bankActiveCheck');
+            const bankNameInput = document.getElementById('bankName');
+            const aadhaarInput = document.getElementById('aadhaarNumber');
+            const aadhaarLinkedCheck = document.getElementById('aadhaarLinkedCheck');
+
+            // Error Messages
+            const fullNameError = document.getElementById('fullNameError');
+            const ageError = document.getElementById('ageError');
+            const cityError = document.getElementById('cityError');
+            const mobileError = document.getElementById('mobileError');
+            const bankCheckError = document.getElementById('bankCheckError');
+            const aadhaarError = document.getElementById('aadhaarError');
+            const aadhaarCheckError = document.getElementById('aadhaarCheckError');
+
+            // Valid Indicators
+            const mobileValidIcon = document.getElementById('mobileValidIcon');
+            const aadhaarValidIcon = document.getElementById('aadhaarValidIcon');
+
+            // Confirmation Elements
+            const confNameDisplay = document.getElementById('confNameDisplay');
+            const refIdDisplay = document.getElementById('refIdDisplay');
+            const summaryName = document.getElementById('summaryName');
+            const summaryAgeCity = document.getElementById('summaryAgeCity');
+            const summaryMobile = document.getElementById('summaryMobile');
+            const summaryAadhaar = document.getElementById('summaryAadhaar');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const copyDetailsBtn = document.getElementById('copyDetailsBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            const editFormBtn = document.getElementById('editFormBtn');
+
+            let formattedSummaryText = '';
+
+            // --- Real-Time Formatting & Validation Helpers ---
+
+            // 1. Mobile Number: Allow only digits, max 10, validate Indian mobile format
+            mobileInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '').slice(0, 10);
+                e.target.value = digits;
+
+                const isValidMobile = /^[6-9]\d{9}$/.test(digits);
+                if (isValidMobile) {
+                    mobileValidIcon.classList.remove('hidden');
+                    mobileError.classList.add('hidden');
+                    mobileInput.classList.remove('border-red-400');
+                } else {
+                    mobileValidIcon.classList.add('hidden');
+                }
+            });
+
+            // 2. Aadhaar Number: Auto-format as XXXX-XXXX-XXXX, digits only, starts with 2-9
+            aadhaarInput.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '').slice(0, 12);
+                let parts = [];
+                for (let i = 0; i < digits.length; i += 4) {
+                    parts.push(digits.slice(i, i + 4));
+                }
+                e.target.value = parts.join('-');
+
+                const isValidAadhaar = /^[2-9]\d{11}$/.test(digits);
+                if (isValidAadhaar) {
+                    aadhaarValidIcon.classList.remove('hidden');
+                    aadhaarError.classList.add('hidden');
+                    aadhaarInput.classList.remove('border-red-400');
+                } else {
+                    aadhaarValidIcon.classList.add('hidden');
+                }
+            });
+
+            // Clear individual field errors on user interaction
+            fullNameInput.addEventListener('input', () => {
+                if (fullNameInput.value.trim().length >= 3) {
+                    fullNameError.classList.add('hidden');
+                    fullNameInput.classList.remove('border-red-400');
+                }
+            });
+
+            ageInput.addEventListener('input', () => {
+                const ageVal = parseInt(ageInput.value, 10);
+                if (!isNaN(ageVal) && ageVal >= 18 && ageVal <= 80) {
+                    ageError.classList.add('hidden');
+                    ageInput.classList.remove('border-red-400');
+                }
+            });
+
+            cityInput.addEventListener('input', () => {
+                if (cityInput.value.trim().length >= 2) {
+                    cityError.classList.add('hidden');
+                    cityInput.classList.remove('border-red-400');
+                }
+            });
+
+            bankActiveCheck.addEventListener('change', () => {
+                if (bankActiveCheck.checked) {
+                    bankCheckError.classList.add('hidden');
+                }
+            });
+
+            aadhaarLinkedCheck.addEventListener('change', () => {
+                if (aadhaarLinkedCheck.checked) {
+                    aadhaarCheckError.classList.add('hidden');
+                }
+            });
+
+            // --- Form Submission & Strict Validation ---
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let errors = [];
+                let firstInvalidEl = null;
+
+                // Validate Full Name
+                const fullName = fullNameInput.value.trim();
+                if (fullName.length < 3) {
+                    fullNameError.classList.remove('hidden');
+                    fullNameInput.classList.add('border-red-400');
+                    errors.push('Full Name is required (at least 3 characters).');
+                    if (!firstInvalidEl) firstInvalidEl = fullNameInput;
+                } else {
+                    fullNameError.classList.add('hidden');
+                    fullNameInput.classList.remove('border-red-400');
+                }
+
+                // Validate Age
+                const age = parseInt(ageInput.value, 10);
+                if (isNaN(age) || age < 18 || age > 80) {
+                    ageError.classList.remove('hidden');
+                    ageInput.classList.add('border-red-400');
+                    errors.push('Valid Age between 18 and 80 is required.');
+                    if (!firstInvalidEl) firstInvalidEl = ageInput;
+                } else {
+                    ageError.classList.add('hidden');
+                    ageInput.classList.remove('border-red-400');
+                }
+
+                // Validate City
+                const city = cityInput.value.trim();
+                if (city.length < 2) {
+                    cityError.classList.remove('hidden');
+                    cityInput.classList.add('border-red-400');
+                    errors.push('City / Town name is required.');
+                    if (!firstInvalidEl) firstInvalidEl = cityInput;
+                } else {
+                    cityError.classList.add('hidden');
+                    cityInput.classList.remove('border-red-400');
+                }
+
+                // Validate Registered Mobile Number
+                const mobileDigits = mobileInput.value.replace(/\D/g, '');
+                if (!/^[6-9]\d{9}$/.test(mobileDigits)) {
+                    mobileError.classList.remove('hidden');
+                    mobileInput.classList.add('border-red-400');
+                    errors.push('Valid 10-digit Registered Mobile Number is required.');
+                    if (!firstInvalidEl) firstInvalidEl = mobileInput;
+                } else {
+                    mobileError.classList.add('hidden');
+                    mobileInput.classList.remove('border-red-400');
+                }
+
+                // Validate Active Bank Account Checkbox
+                if (!bankActiveCheck.checked) {
+                    bankCheckError.classList.remove('hidden');
+                    errors.push('You must confirm having an Active Bank Account.');
+                    if (!firstInvalidEl) firstInvalidEl = bankActiveCheck;
+                } else {
+                    bankCheckError.classList.add('hidden');
+                }
+
+                // Validate 12-digit Aadhaar Number
+                const aadhaarDigits = aadhaarInput.value.replace(/\D/g, '');
+                if (!/^[2-9]\d{11}$/.test(aadhaarDigits)) {
+                    aadhaarError.classList.remove('hidden');
+                    aadhaarInput.classList.add('border-red-400');
+                    errors.push('Valid 12-digit Aadhaar Card Number is required.');
+                    if (!firstInvalidEl) firstInvalidEl = aadhaarInput;
+                } else {
+                    aadhaarError.classList.add('hidden');
+                    aadhaarInput.classList.remove('border-red-400');
+                }
+
+                // Validate Aadhaar Linked Checkbox
+                if (!aadhaarLinkedCheck.checked) {
+                    aadhaarCheckError.classList.remove('hidden');
+                    errors.push('Confirmation that Mobile & Bank are linked with Aadhaar is mandatory.');
+                    if (!firstInvalidEl) firstInvalidEl = aadhaarLinkedCheck;
+                } else {
+                    aadhaarCheckError.classList.add('hidden');
+                }
+
+                // Show errors or proceed
+                if (errors.length > 0) {
+                    formAlertList.innerHTML = errors.map(err => `<li>${err}</li>`).join('');
+                    formAlert.classList.remove('hidden');
+                    formAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (firstInvalidEl) firstInvalidEl.focus();
+                    return;
+                }
+
+                // Hide Alert Box if valid
+                formAlert.classList.add('hidden');
+
+                // Generate Reference ID
+                const randomCode = Math.floor(100000 + Math.random() * 900000);
+                const refId = `MME-${randomCode}`;
+                const bankName = bankNameInput.value.trim();
+                const formattedAadhaar = aadhaarInput.value;
+
+                // Populate Confirmation View
+                const firstName = fullName.split(' ')[0];
+                confNameDisplay.textContent = firstName;
+                refIdDisplay.textContent = refId;
+                summaryName.textContent = fullName;
+                summaryAgeCity.textContent = `${age} Years • ${city}`;
+                summaryMobile.textContent = `+91 ${mobileDigits}`;
+                summaryAadhaar.textContent = formattedAadhaar;
+
+                // Build WhatsApp Message
+                const bankLine = bankName ? `🏦 *Bank Name:* ${bankName}\n` : '';
+                formattedSummaryText =
+                    `Assalamu Alaikum! I have registered on the *Mecca Project Form* (Work From Home & Umrah Outreach Portal).\n\n` +
+                    `🆔 *Ref ID:* ${refId}\n` +
+                    `👩 *Name:* ${fullName}\n` +
+                    `🎂 *Age:* ${age} Years\n` +
+                    `📍 *City:* ${city}\n` +
+                    `📱 *Registered Mobile:* +91 ${mobileDigits}\n` +
+                    `💳 *Aadhaar Number:* ${formattedAadhaar}\n` +
+                    bankLine +
+                    `✅ *Active Bank Account:* Yes\n` +
+                    `✅ *Mobile & Bank Linked with Aadhaar:* Yes\n\n` +
+                    `Please guide me on the next steps to start working together!`;
+
+                // Set WhatsApp Link (Opens WhatsApp with pre-filled message)
+                const encodedMessage = encodeURIComponent(formattedSummaryText);
+                whatsappBtn.href = `https://wa.me/?text=${encodedMessage}`;
+
+                // Switch Cards Smoothly
+                formContainer.classList.add('hidden');
+                confirmationContainer.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- Copy Summary to Clipboard (iFrame-safe fallback) ---
+            copyDetailsBtn.addEventListener('click', () => {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = formattedSummaryText;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtnText.textContent = 'Copied to Clipboard!';
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copy Registration Summary';
+                    }, 2500);
+                } catch (err) {
+                    copyBtnText.textContent = 'Unable to copy';
+                }
+                document.body.removeChild(tempTextarea);
+            });
+
+            // --- Edit Form Button ---
+            editFormBtn.addEventListener('click', () => {
+                confirmationContainer.classList.add('hidden');
+                formContainer.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
